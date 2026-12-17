@@ -36,7 +36,7 @@ def main() -> int:
     )
 
     draw.text(
-        (88, 92), "divya-sekar / ai-governance-audit-gate",
+        (88, 92), "DivyaSekar123 / ai-governance-audit-gate",
         fill=(56, 189, 248), font=_font(26, True),
     )
     draw.text((88, 144), "AI Governance Audit Gate", fill=(248, 250, 252), font=_font(54, True))

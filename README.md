@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/divya-sekar/ai-governance-audit-gate/actions/workflows/ci.yml"><img src="https://github.com/divya-sekar/ai-governance-audit-gate/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://divya-sekar.github.io/ai-governance-audit-gate/"><img src="https://img.shields.io/badge/Interactive-Explorer-0284c7" alt="Interactive Explorer"></a>
+  <a href="https://github.com/DivyaSekar123/ai-governance-audit-gate/actions/workflows/ci.yml"><img src="https://github.com/DivyaSekar123/ai-governance-audit-gate/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://DivyaSekar123.github.io/ai-governance-audit-gate/"><img src="https://img.shields.io/badge/Interactive-Explorer-0284c7" alt="Interactive Explorer"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%20|%203.12%20|%203.13-3776ab" alt="Python"></a>
   <a href="docs/metrics.json"><img src="https://img.shields.io/badge/Tests-83%20passing-16a34a" alt="Tests"></a>
   <a href="docs/metrics.json"><img src="https://img.shields.io/badge/Coverage-99.26%25-16a34a" alt="Coverage"></a>
@@ -40,7 +40,7 @@ All figures are verified by **83 tests** at **99.26% line coverage** and four de
 Prerequisites: Python 3.11+ (zero external runtime packages; `pyyaml` is optional for workflow YAML validation, and `matplotlib`/`pillow`/`ffmpeg` are only required to regenerate charts, social preview cards, and terminal replay videos).
 
 ```bash
-git clone https://github.com/divya-sekar/ai-governance-audit-gate.git
+git clone https://github.com/DivyaSekar123/ai-governance-audit-gate.git
 cd ai-governance-audit-gate
 
 # 1. Produce the headline static-vs-runtime comparison table (offline, no API keys)
