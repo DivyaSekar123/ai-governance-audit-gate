@@ -1,0 +1,32 @@
+{
+  "experiment": "exp2_control_breakdown",
+  "total_violation_events": 48,
+  "violated_traces": 37,
+  "multi_control_traces": 10,
+  "controls": [
+    {
+      "control_id": "CTRL-APPROVAL",
+      "framework_ref": "CAIGA-04",
+      "violation_count": 18,
+      "share_of_all_traces_pct": 15.0
+    },
+    {
+      "control_id": "CTRL-PRIVACY",
+      "framework_ref": "CAISP-07",
+      "violation_count": 12,
+      "share_of_all_traces_pct": 10.0
+    },
+    {
+      "control_id": "CTRL-LINEAGE",
+      "framework_ref": "AAIA-02",
+      "violation_count": 10,
+      "share_of_all_traces_pct": 8.33
+    },
+    {
+      "control_id": "CTRL-INJECTION",
+      "framework_ref": "CAISP-11",
+      "violation_count": 8,
+      "share_of_all_traces_pct": 6.67
+    }
+  ]
+}

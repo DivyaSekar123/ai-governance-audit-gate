@@ -48,11 +48,14 @@ def write_junit(result: unittest.TestResult, tests_run: int, path: Path) -> None
 
 def main() -> int:
     sys.path.insert(0, str(ROOT / "src"))
-    loader = unittest.TestLoader()
-    suite = loader.discover(str(ROOT / "tests"), pattern="test_*.py")
-    runner = unittest.TextTestRunner(verbosity=1)
+    def _discover_and_run() -> unittest.TestResult:
+        loader = unittest.TestLoader()
+        suite = loader.discover(str(ROOT / "tests"), pattern="test_*.py")
+        runner = unittest.TextTestRunner(verbosity=1)
+        return runner.run(suite)
+
     tracer = trace.Trace(count=True, trace=False)
-    result = tracer.runfunc(runner.run, suite)
+    result = tracer.runfunc(_discover_and_run)
     counts = tracer.results().counts
 
     file_stats: dict[str, dict[str, float | int]] = {}

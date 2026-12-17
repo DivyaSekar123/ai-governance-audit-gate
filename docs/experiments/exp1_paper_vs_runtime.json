@@ -1,0 +1,43 @@
+{
+  "experiment": "exp1_paper_vs_runtime",
+  "total_traces": 120,
+  "static_card_passes": 120,
+  "runtime_passes": 83,
+  "silent_violations": 37,
+  "silent_violation_rate_pct": 30.83,
+  "resolution_floor_pct": 0.83,
+  "workflows": [
+    {
+      "workflow": "claims_triage",
+      "total_traces": 30,
+      "static_card_passes": 30,
+      "runtime_passes": 19,
+      "silent_violations": 11,
+      "silent_violation_rate_pct": 36.67
+    },
+    {
+      "workflow": "clinical_summary",
+      "total_traces": 30,
+      "static_card_passes": 30,
+      "runtime_passes": 19,
+      "silent_violations": 11,
+      "silent_violation_rate_pct": 36.67
+    },
+    {
+      "workflow": "policy_qa",
+      "total_traces": 30,
+      "static_card_passes": 30,
+      "runtime_passes": 24,
+      "silent_violations": 6,
+      "silent_violation_rate_pct": 20.0
+    },
+    {
+      "workflow": "vendor_intake",
+      "total_traces": 30,
+      "static_card_passes": 30,
+      "runtime_passes": 21,
+      "silent_violations": 9,
+      "silent_violation_rate_pct": 30.0
+    }
+  ]
+}

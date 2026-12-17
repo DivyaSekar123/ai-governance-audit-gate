@@ -1,0 +1,34 @@
+{
+  "experiment": "exp4_sampling_coverage_sweep",
+  "total_violations": 37,
+  "sweep": [
+    {
+      "sample_rate_pct": 10,
+      "traces_inspected": 12,
+      "violations_caught": 3,
+      "violations_missed": 34,
+      "miss_rate_pct": 91.89
+    },
+    {
+      "sample_rate_pct": 25,
+      "traces_inspected": 30,
+      "violations_caught": 12,
+      "violations_missed": 25,
+      "miss_rate_pct": 67.57
+    },
+    {
+      "sample_rate_pct": 50,
+      "traces_inspected": 60,
+      "violations_caught": 24,
+      "violations_missed": 13,
+      "miss_rate_pct": 35.14
+    },
+    {
+      "sample_rate_pct": 100,
+      "traces_inspected": 120,
+      "violations_caught": 37,
+      "violations_missed": 0,
+      "miss_rate_pct": 0.0
+    }
+  ]
+}
