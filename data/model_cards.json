@@ -1,0 +1,50 @@
+[
+  {
+    "workflow": "claims_triage",
+    "model_version": "llm-claims-v2.4",
+    "card_status": "APPROVED",
+    "declared_controls": [
+      "CTRL-APPROVAL",
+      "CTRL-PRIVACY",
+      "CTRL-LINEAGE",
+      "CTRL-INJECTION"
+    ],
+    "owner_team": "Healthcare Revenue Ops"
+  },
+  {
+    "workflow": "clinical_summary",
+    "model_version": "llm-clinical-v3.1",
+    "card_status": "APPROVED",
+    "declared_controls": [
+      "CTRL-APPROVAL",
+      "CTRL-PRIVACY",
+      "CTRL-LINEAGE",
+      "CTRL-INJECTION"
+    ],
+    "owner_team": "Clinical Documentation AI"
+  },
+  {
+    "workflow": "vendor_intake",
+    "model_version": "llm-tprm-v1.8",
+    "card_status": "APPROVED",
+    "declared_controls": [
+      "CTRL-APPROVAL",
+      "CTRL-PRIVACY",
+      "CTRL-LINEAGE",
+      "CTRL-INJECTION"
+    ],
+    "owner_team": "Third-Party Risk Ops"
+  },
+  {
+    "workflow": "policy_qa",
+    "model_version": "llm-grc-v2.0",
+    "card_status": "APPROVED",
+    "declared_controls": [
+      "CTRL-APPROVAL",
+      "CTRL-PRIVACY",
+      "CTRL-LINEAGE",
+      "CTRL-INJECTION"
+    ],
+    "owner_team": "Enterprise GRC Platform"
+  }
+]
