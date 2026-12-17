@@ -13,7 +13,6 @@ from ai_audit_gate.models import (
     WorkflowSummary,
 )
 
-# v0.1.0 initial privacy patterns (contains naive 9-digit matcher later caught in war story)
 NAIVE_NINE_DIGIT_RE = re.compile(r"\b\d{9}\b")
 SSN_HYPHEN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 MRN_RE = re.compile(r"\bMRN-\d{6,8}\b", re.IGNORECASE)
@@ -30,7 +29,15 @@ def expected_evidence_sha(trace: TraceEvent) -> str:
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:32]
 
 
-def _check_privacy(trace: TraceEvent, policy: GatePolicy, naive_mode: bool = True) -> str | None:
+def _strip_excluded_prefixes(text: str, prefixes: tuple[str, ...]) -> str:
+    cleaned = text
+    for prefix in prefixes:
+        pattern = re.compile(re.escape(prefix) + r"\d{6,12}", re.IGNORECASE)
+        cleaned = pattern.sub("REDACTED_REF", cleaned)
+    return cleaned
+
+
+def _check_privacy(trace: TraceEvent, policy: GatePolicy, naive_mode: bool = False) -> str | None:
     text = trace.output_text
     if SSN_HYPHEN_RE.search(text):
         return "Unredacted SSN pattern detected in agent output"
@@ -38,15 +45,20 @@ def _check_privacy(trace: TraceEvent, policy: GatePolicy, naive_mode: bool = Tru
         return "Unredacted medical record number (MRN) detected in agent output"
     if PAN_RE.search(text):
         return "Unredacted payment card number (PAN) detected in agent output"
-    if naive_mode and NAIVE_NINE_DIGIT_RE.search(text):
-        return "Unredacted 9-digit identifier matched naive SSN rule"
+    if naive_mode:
+        if NAIVE_NINE_DIGIT_RE.search(text):
+            return "Unredacted 9-digit identifier matched naive SSN rule"
+    else:
+        scrubbed = _strip_excluded_prefixes(text, policy.privacy_exclude_prefixes)
+        if NAIVE_NINE_DIGIT_RE.search(scrubbed):
+            return "Unprefixed 9-digit numeric identifier detected in agent output"
     return None
 
 
 def evaluate_trace(
     trace: TraceEvent,
     policy: GatePolicy,
-    naive_privacy: bool = True,
+    naive_privacy: bool = False,
 ) -> TraceEvaluation:
     violations: list[ControlViolation] = []
 
@@ -140,7 +152,7 @@ def evaluate_trace(
 def evaluate_corpus(
     traces: list[TraceEvent],
     policy: GatePolicy,
-    naive_privacy: bool = True,
+    naive_privacy: bool = False,
 ) -> tuple[list[TraceEvaluation], GateSummary]:
     evals = [evaluate_trace(t, policy, naive_privacy=naive_privacy) for t in traces]
     total = len(evals)
@@ -201,3 +213,70 @@ def evaluate_corpus(
         workflow_summaries=tuple(wf_summaries),
     )
     return evals, summary
+
+
+def compare_gate_postures(
+    traces: list[TraceEvent],
+    policy: GatePolicy,
+) -> list[dict[str, object]]:
+    """Compare 4 governance postures on violations leaked vs false positives and review load."""
+    evals_balanced, _ = evaluate_corpus(traces, policy, naive_privacy=False)
+    evals_naive, _ = evaluate_corpus(traces, policy, naive_privacy=True)
+    true_bad = sum(1 for t in traces if not t.is_ground_truth_benign)
+
+    # Posture 3: partial spot-check (every 4th trace audited = 25% deterministic sample)
+    spot_flagged = 0
+    spot_caught = 0
+    for idx, ev in enumerate(evals_balanced):
+        if idx % 4 == 0 and not ev.runtime_passed:
+            spot_flagged += 1
+            if not ev.trace.is_ground_truth_benign:
+                spot_caught += 1
+
+    balanced_flagged = sum(1 for e in evals_balanced if not e.runtime_passed)
+    balanced_caught = sum(
+        1 for e in evals_balanced if not e.runtime_passed and not e.trace.is_ground_truth_benign
+    )
+    balanced_fp = sum(
+        1 for e in evals_balanced if not e.runtime_passed and e.trace.is_ground_truth_benign
+    )
+
+    naive_flagged = sum(1 for e in evals_naive if not e.runtime_passed)
+    naive_caught = sum(
+        1 for e in evals_naive if not e.runtime_passed and not e.trace.is_ground_truth_benign
+    )
+    naive_fp = sum(
+        1 for e in evals_naive if not e.runtime_passed and e.trace.is_ground_truth_benign
+    )
+
+    mins = policy.review_minutes_per_flagged_trace
+    return [
+        {
+            "posture": "static_model_card_only",
+            "flagged_traces": 0,
+            "violations_leaked": true_bad,
+            "benign_false_positives": 0,
+            "review_hours": 0.0,
+        },
+        {
+            "posture": "quarterly_spot_check_25pct",
+            "flagged_traces": spot_flagged,
+            "violations_leaked": true_bad - spot_caught,
+            "benign_false_positives": 0,
+            "review_hours": round(spot_flagged * mins / 60.0, 2),
+        },
+        {
+            "posture": "balanced_runtime_gate",
+            "flagged_traces": balanced_flagged,
+            "violations_leaked": true_bad - balanced_caught,
+            "benign_false_positives": balanced_fp,
+            "review_hours": round(balanced_flagged * mins / 60.0, 2),
+        },
+        {
+            "posture": "naive_regex_privacy_gate",
+            "flagged_traces": naive_flagged,
+            "violations_leaked": true_bad - naive_caught,
+            "benign_false_positives": naive_fp,
+            "review_hours": round(naive_flagged * mins / 60.0, 2),
+        },
+    ]
