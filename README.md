@@ -207,7 +207,7 @@ make receipts     # Regenerate docs/metrics.json and verify anchored phrases in 
 make verify       # Runs hygiene, lint, test, and check_numbers.py against committed docs/metrics.json
 ```
 
-`tools/check_numbers.py` matches complete anchored phrases (such as `30.83% of model-card passes` and `83/83 benign false positives`) rather than bare digits so an accidental mismatch cannot hide behind a coincidence elsewhere in the document.
+`tools/check_numbers.py` matches complete anchored phrases (complete rate and count phrases from `docs/metrics.json`) rather than bare digits so an accidental mismatch cannot hide behind a coincidence elsewhere in the document.
 
 ## Tech stack and ADRs
 
